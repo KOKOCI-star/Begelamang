@@ -1,0 +1,22 @@
+﻿# Model & arsip besar
+*.keras
+*.h5
+*.zip
+
+# Python / PDM
+__pycache__/
+*.pyc
+.venv/
+__pypackages__/
+.env
+
+# React / Node
+frontend/node_modules/
+frontend/dist/
+
+# Dataset lokal
+seg_train/
+seg_test/
+seg_pred/
+
+.pdm-python
