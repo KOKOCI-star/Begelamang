@@ -1,0 +1,101 @@
+[
+  {
+    "id": "rinjani",
+    "name": "Gunung Rinjani",
+    "area": "Lombok Timur",
+    "category": "mountain",
+    "lat": -8.411,
+    "lng": 116.457,
+    "description": "Pendakian gunung berapi dengan pemandangan kaldera. Periksa status jalur dan izin sebelum berangkat."
+  },
+  {
+    "id": "pergasingan",
+    "name": "Bukit Pergasingan",
+    "area": "Sembalun",
+    "category": "mountain",
+    "lat": -8.343,
+    "lng": 116.548,
+    "description": "Jalur perbukitan dengan panorama petak sawah dan lembah Sembalun."
+  },
+  {
+    "id": "dara",
+    "name": "Bukit Anak Dara",
+    "area": "Sembalun",
+    "category": "mountain",
+    "lat": -8.375,
+    "lng": 116.559,
+    "description": "Nikmati panorama Rinjani dari punggung bukit saat matahari terbit."
+  },
+  {
+    "id": "sendang",
+    "name": "Sendang Gile",
+    "area": "Senaru",
+    "category": "forest",
+    "lat": -8.305,
+    "lng": 116.408,
+    "description": "Jalur hijau di kaki Rinjani menuju air terjun bertingkat."
+  },
+  {
+    "id": "pusuk",
+    "name": "Hutan Pusuk",
+    "area": "Lombok Utara",
+    "category": "forest",
+    "lat": -8.461,
+    "lng": 116.093,
+    "description": "Jalan pegunungan yang melewati hutan tropis dan titik pandang pesisir."
+  },
+  {
+    "id": "selong",
+    "name": "Selong Belanak",
+    "area": "Lombok Tengah",
+    "category": "sea",
+    "lat": -8.872,
+    "lng": 116.161,
+    "description": "Teluk berpasir putih dengan perbukitan di kedua sisi pantai."
+  },
+  {
+    "id": "tanjung",
+    "name": "Tanjung Aan",
+    "area": "Lombok Tengah",
+    "category": "sea",
+    "lat": -8.91,
+    "lng": 116.32,
+    "description": "Teluk biru di pesisir selatan dekat Bukit Merese."
+  },
+  {
+    "id": "mayura",
+    "name": "Taman Mayura",
+    "area": "Mataram",
+    "category": "buildings",
+    "lat": -8.587,
+    "lng": 116.134,
+    "description": "Kompleks taman bersejarah dengan balai di tengah kolam."
+  },
+  {
+    "id": "sade",
+    "name": "Desa Sade",
+    "area": "Lombok Tengah",
+    "category": "buildings",
+    "lat": -8.839,
+    "lng": 116.292,
+    "description": "Kenali arsitektur rumah tradisional Sasak dan kerajinan tenun."
+  },
+  {
+    "id": "ampenan",
+    "name": "Kota Tua Ampenan",
+    "area": "Mataram",
+    "category": "street",
+    "lat": -8.57,
+    "lng": 116.075,
+    "description": "Susuri kawasan pertokoan lama menuju bekas pelabuhan."
+  },
+  {
+    "id": "cakra",
+    "name": "Cakranegara",
+    "area": "Mataram",
+    "category": "street",
+    "lat": -8.59,
+    "lng": 116.127,
+    "description": "Jelajahi jalan pertokoan dan kuliner di pusat kota."
+  }
+]

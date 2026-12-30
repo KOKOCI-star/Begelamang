@@ -1,0 +1,22 @@
+{
+  "img_size": [
+    224,
+    224
+  ],
+  "color_mode": "rgb",
+  "interpolation": "nearest",
+  "selected_model": "resnet101_image_classifier.keras",
+  "experiment": "D Fine-Tuning",
+  "preprocessing": {
+    "resnet101_image_classifier.keras": "tensorflow.keras.applications.resnet.preprocess_input",
+    "vgg16_image_classifier.keras": "RGB 0-255, rescaling di dalam model"
+  },
+  "theme": {
+    "buildings": "Arsitektur",
+    "forest": "Hutan",
+    "glacier": "Gletser",
+    "mountain": "Pegunungan",
+    "sea": "Bahari",
+    "street": "Jelajah kota"
+  }
+}
