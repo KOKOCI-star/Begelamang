@@ -1,0 +1,16 @@
+.model-form fieldset { border:0; min-width:0; margin:18px 0 12px }
+.model-form legend { font-weight:600; font-size:14px; margin-bottom:10px }
+.models { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px }
+.models label { display:flex; align-items:center; gap:9px; padding:14px 10px; border-radius:13px; border:1px solid var(--border); cursor:pointer; font-weight:600; font-size:14px }
+.models label.checked { background:#e6eee5; border-color:#285443; color:#183a2e }
+.models input { accent-color:#18533f }
+.model-form img { object-fit:contain; max-height:26vh; background:#edeade; margin-bottom:12px }
+.choose-photo { position:relative; display:grid; text-align:center; gap:5px; padding:18px; cursor:pointer; background:#fffdf7; border:1px dashed #af987e; border-radius:14px }
+.choose-photo span { font-size:13px; color:#59685d; overflow-wrap:anywhere }
+.choose-photo b,.other-model { color:#a9380c }
+.choose-photo input { position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer }
+.choose-photo:focus-within { outline:3px solid #c74712 }
+.model-form .upload-button { width:100%; margin-top:6px }
+.model-form [role=alert] { color:#983910 }
+.other-model { font-weight:600; font-size:14px; margin-top:12px }
+@media(max-width:380px){.models { grid-template-columns:1fr }}

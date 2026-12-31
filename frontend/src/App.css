@@ -1,57 +1,2138 @@
-body{--orange:#bc440f;--line:#e5dac9}
-header,nav,strong,.row,article,.card,.result{display:flex;align-items:center}
-header{height:84px;border-bottom:1px solid var(--line);padding:0 3%;gap:4vw}
-strong{font-size:clamp(23px,2.4vw,36px);gap:10px;letter-spacing:-1px}
-nav{gap:24px;border-left:1px solid var(--line);padding-left:3vw}
-nav button{padding:12px 2px;font-weight:600;border-bottom:2px solid transparent}
-nav [aria-pressed=true]{border-color:currentColor;color:var(--orange)}
-.cta{display:inline-block;background:var(--orange);color:white;border-radius:13px;padding:14px 22px;font-weight:650;text-decoration:none;margin-left:auto}
-.cta:hover{background:#933209}
-main{display:grid;grid-template-columns:clamp(390px,35vw,560px) 1fr;height:calc(100dvh - 84px)}
-aside{padding:clamp(22px,2.4vw,44px);overflow:auto}
-h1{font-size:clamp(36px,3.7vw,62px);letter-spacing:-.045em;line-height:1.05;margin:12px 0}
-p{line-height:1.55;color:#53584f}
-.row{justify-content:space-between;margin:24px 0 17px;border-top:1px solid var(--line);padding-top:22px}
-h2{font-size:26px}h3{font-size:clamp(17px,1.45vw,23px);line-height:1.1;margin:5px 0}
-select{padding:8px 10px;border-radius:18px;background:#edeedc;font-size:14px}
-article{border:1px solid var(--line);border-radius:19px;margin-bottom:12px;padding-right:8px;background:#fffdf7}
-article:hover,.active{border-color:var(--orange);background:#fff4e6}
-.card{flex:1;gap:10px;text-align:left;padding:10px;min-width:0}
-.card .scene{width:28%;height:clamp(78px,7vw,108px);border-radius:12px;flex-shrink:0}
-i,.pin{background:var(--orange);color:white;display:grid;place-items:center}
-i{border-radius:50%;font:600 13px system-ui;flex:0 0 24px;height:24px}
-.heart{font-size:26px;color:var(--orange);padding:6px}
-.result{gap:12px;margin-bottom:18px}
-.result img{width:75px;height:63px;object-fit:cover;border-radius:12px}
-.result b{display:block}.result button{margin-left:auto;font-size:22px}
-[role=alert]{color:#a3330b;padding:10px;background:#ffe9d9;border-radius:10px}
-.map{position:relative;overflow:hidden;background:radial-gradient(#c2efe6,#92d1dc);display:grid;place-items:center;container-type:size}
-.atlas{position:relative;width:min(100cqw,100cqh);aspect-ratio:1}
-.atlas img,.pin,.popup,.zoom,.compass,.map small,.close{position:absolute}
-.atlas img{pointer-events:none}
-.pin{border-radius:50% 50% 50% 0;transform:translate(-50%,-100%) rotate(-45deg);width:33px;height:33px;border:2px solid white;box-shadow:0 3px 6px #193d3844}
-.pin span{transform:rotate(45deg);font-weight:bold}
-.selected,.pin:hover{background:#123f35;z-index:2}
-.popup,dialog,.zoom,.close{background:#fffaf1;box-shadow:0 8px 24px #24453630;border-radius:15px}
-.popup{width:206px;transform:translate(-50%,calc(-100% - 40px));padding:7px;z-index:3;text-align:center}
-.popup.below{transform:translate(-50%,10px)}
-.popup .scene,dialog .scene{width:100%;height:90px;border-radius:10px}
-.popup button,.zoom button{color:var(--orange);font-weight:bold;padding:6px}
-.close{right:12px;top:12px;font-size:20px;width:30px;height:30px;line-height:15px}
-.zoom{right:16px;bottom:24px;display:grid;overflow:hidden}
-.zoom button{width:44px;font-size:25px}.zoom button+button{border-top:1px solid var(--line)}
-.zoom button:disabled{cursor:default;opacity:.35}
-.compass{left:5%;top:5%;font:22px Georgia;text-align:center}
-.map small{bottom:12px;left:12px;background:#ffffffb5;padding:4px 8px;border-radius:8px}
-dialog{border:0;width:min(400px,90vw);color:inherit}dialog::backdrop{background:#09282280}
-dialog .scene{height:190px;margin-bottom:14px}dialog p{margin:14px 0}
-@media(max-width:850px){
-header{height:auto;flex-wrap:wrap;gap:5px;padding:12px 14px 0}nav{order:3;width:100%;border:0;padding:0}
-main{display:flex;flex-direction:column;height:auto}
-.map{height:clamp(345px,53dvh,510px);order:-1;position:sticky;top:0;z-index:5}
-aside{padding:18px;overflow:visible}.popup{width:160px}.popup .scene{height:52px}
-.pin{width:25px;height:25px;font-size:12px;padding:0}
-.cta{padding:11px;font-size:13px}strong svg{width:32px}strong{font-size:21px;gap:4px}
-.card{gap:7px}.compass{font-size:16px}.zoom{bottom:12px;right:8px}.zoom button{width:36px}
+/* =====================================================
+   BEGELAMANG
+   EXPLORE LOMBOK DASHBOARD
+===================================================== */
+
+
+/* =====================================================
+   01. MAIN APPLICATION
+===================================================== */
+
+.app {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: var(--background);
+
+  overflow: hidden;
 }
-@media(max-height:550px){.map{position:relative}.popup .scene{display:none}}
+
+
+/* =====================================================
+   02. NAVBAR
+===================================================== */
+
+.navbar {
+  width: 100%;
+  height: var(--navbar-height);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-shrink: 0;
+
+  padding: 0 40px;
+
+  background-color: var(--background);
+
+  border-bottom: 1px solid var(--border);
+
+  position: relative;
+  z-index: 100;
+
+  animation: navbarEnter 0.6s ease;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+
+/* =====================================================
+   03. BRAND / LOGO
+===================================================== */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--secondary);
+
+  transition: var(--transition-normal);
+}
+
+.brand:hover {
+  opacity: 0.8;
+}
+
+.brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 42px;
+  line-height: 1;
+
+  color: var(--secondary);
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 800;
+
+  letter-spacing: -1.4px;
+
+  color: var(--secondary);
+}
+
+.navbar-divider {
+  width: 1px;
+  height: 36px;
+
+  background-color: var(--border);
+}
+
+
+/* =====================================================
+   04. NAVIGATION MENU
+===================================================== */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  position: relative;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  padding: 12px 0;
+
+  color: var(--text-primary);
+
+  transition: var(--transition-normal);
+}
+
+.nav-link::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+
+  width: 0;
+  height: 2px;
+
+  border-radius: var(--radius-full);
+
+  background-color: var(--primary);
+
+  transition: width var(--transition-normal);
+}
+
+.nav-link:hover {
+  color: var(--primary);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: var(--primary);
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+
+/* =====================================================
+   05. UPLOAD BUTTON
+===================================================== */
+
+.upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 14px 24px;
+
+  border-radius: var(--radius-md);
+
+  background-color: var(--primary);
+  color: var(--text-white);
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(199, 71, 18, 0.15);
+
+  transition: var(--transition-normal);
+}
+
+.upload-button span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.upload-button:hover {
+  background-color: var(--primary-hover);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 20px rgba(199, 71, 18, 0.25);
+}
+
+.upload-button:active {
+  transform: translateY(0);
+}
+
+
+/* =====================================================
+   06. DASHBOARD LAYOUT
+===================================================== */
+
+.dashboard {
+  display: grid;
+
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+
+  flex: 1;
+  min-height: 0;
+
+  width: 100%;
+
+  overflow: hidden;
+}
+
+
+/* =====================================================
+   07. SIDEBAR
+===================================================== */
+
+.sidebar {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  padding: 32px;
+
+  background-color: var(--background);
+
+  border-right: 1px solid var(--border);
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  position: relative;
+  z-index: 10;
+
+  animation: sidebarEnter 0.7s ease;
+}
+
+.sidebar > * {
+  flex-shrink: 0;
+}
+
+
+/* =====================================================
+   08. SIDEBAR HEADER
+===================================================== */
+
+.sidebar-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.location-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  width: fit-content;
+
+  margin-bottom: 14px;
+  padding: 7px 14px;
+
+  background-color: var(--secondary-light);
+  color: var(--secondary);
+
+  border-radius: var(--radius-full);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.location-label::before {
+  content: "";
+
+  width: 7px;
+  height: 7px;
+
+  background-color: var(--secondary);
+
+  border-radius: 50%;
+}
+
+.sidebar-header h1 {
+  font-size: clamp(38px, 3.4vw, 56px);
+  font-weight: 800;
+
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+
+  margin-bottom: 14px;
+
+  color: var(--secondary);
+}
+
+.sidebar-header p {
+  max-width: 420px;
+
+  font-size: 16px;
+  font-weight: 400;
+
+  line-height: 1.6;
+
+  color: var(--text-secondary);
+}
+
+
+/* =====================================================
+   09. UPLOAD AREA
+===================================================== */
+
+.upload-section {
+  width: 100%;
+}
+
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 190px;
+
+  padding: 24px 18px;
+
+  background-color: rgba(255, 255, 255, 0.65);
+
+  border: 1.5px dashed #d5c3ad;
+  border-radius: var(--radius-lg);
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition: var(--transition-normal);
+}
+
+.upload-area:hover {
+  background-color: var(--primary-light);
+
+  border-color: var(--primary);
+
+  transform: translateY(-3px);
+}
+
+.upload-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+
+  margin-bottom: 14px;
+
+  border-radius: 50%;
+
+  background-color: var(--primary-light);
+  color: var(--primary);
+
+  font-size: 28px;
+  font-weight: 500;
+
+  transition: var(--transition-normal);
+}
+
+.upload-area:hover .upload-icon {
+  background-color: var(--primary);
+  color: var(--text-white);
+
+  transform: translateY(-3px);
+}
+
+.upload-area h3 {
+  font-size: 19px;
+  font-weight: 700;
+
+  margin-bottom: 6px;
+}
+
+.upload-area p {
+  font-size: 13px;
+  line-height: 1.5;
+
+  margin-bottom: 12px;
+}
+
+.upload-format {
+  font-size: 11px;
+  font-weight: 500;
+
+  color: var(--text-muted);
+
+  letter-spacing: 0.3px;
+}
+
+
+/* =====================================================
+   10. SECTION HEADING
+===================================================== */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  width: 100%;
+
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  font-size: 24px;
+  font-weight: 700;
+
+  color: var(--secondary);
+}
+
+
+/* =====================================================
+   11. PREDICTION SECTION
+===================================================== */
+
+.prediction-section {
+  display: flex;
+  flex-direction: column;
+
+  padding-top: 24px;
+
+  border-top: 1px solid var(--border);
+}
+
+.model-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 6px 12px;
+
+  border-radius: var(--radius-full);
+
+  background-color: var(--secondary-light);
+  color: var(--secondary);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.prediction-card {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  width: 100%;
+
+  padding: 14px;
+
+  background-color: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-sm);
+
+  transition: var(--transition-normal);
+}
+
+.prediction-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.prediction-image {
+  width: 100px;
+  height: 100px;
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  border-radius: var(--radius-md);
+
+  background-color: var(--secondary-light);
+}
+
+.prediction-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.prediction-info {
+  flex: 1;
+
+  min-width: 0;
+
+  padding-right: 12px;
+}
+
+.prediction-label {
+  display: block;
+
+  margin-bottom: 4px;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  color: var(--text-secondary);
+}
+
+.prediction-info h3 {
+  margin-bottom: 12px;
+
+  font-size: 22px;
+  font-weight: 700;
+
+  color: var(--secondary);
+}
+
+.confidence-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  margin-bottom: 6px;
+
+  font-size: 12px;
+
+  color: var(--text-secondary);
+}
+
+.confidence-info strong {
+  font-size: 13px;
+  font-weight: 700;
+
+  color: var(--secondary);
+}
+
+.confidence-bar {
+  width: 100%;
+  height: 7px;
+
+  background-color: #e8ede6;
+
+  border-radius: var(--radius-full);
+
+  overflow: hidden;
+}
+
+.confidence-progress {
+  height: 100%;
+
+  background-color: var(--secondary);
+
+  border-radius: var(--radius-full);
+
+  transform-origin: left;
+
+  animation: progressEnter 0.9s ease;
+
+  transition: width var(--transition-slow);
+}
+
+.remove-image {
+  position: absolute;
+
+  top: 8px;
+  right: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+
+  border-radius: 50%;
+
+  background-color: var(--background-soft);
+  color: var(--text-secondary);
+
+  font-size: 18px;
+
+  transition: var(--transition-fast);
+}
+
+.remove-image:hover {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+
+/* =====================================================
+   12. CATEGORY FILTER
+===================================================== */
+
+.category-section {
+  padding-top: 24px;
+
+  border-top: 1px solid var(--border);
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.category-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 9px 16px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  background-color: transparent;
+  color: var(--text-secondary);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  transition: var(--transition-normal);
+}
+
+.category-button:hover {
+  background-color: var(--secondary-light);
+  color: var(--secondary);
+
+  border-color: var(--secondary);
+
+  transform: translateY(-2px);
+}
+
+.category-button.active {
+  background-color: var(--secondary);
+  color: var(--text-white);
+
+  border-color: var(--secondary);
+}
+
+
+/* =====================================================
+   13. RECOMMENDATION SECTION
+===================================================== */
+
+.recommendation-section {
+  width: 100%;
+
+  padding-top: 24px;
+
+  border-top: 1px solid var(--border);
+}
+
+.destination-count {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 12px;
+
+  background-color: var(--background-soft);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  color: var(--text-secondary);
+
+  white-space: nowrap;
+}
+
+.destination-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+/* =====================================================
+   14. DESTINATION CARD
+===================================================== */
+
+.destination-card {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  width: 100%;
+
+  min-height: 135px;
+
+  padding: 12px;
+
+  background-color: rgba(255, 255, 255, 0.65);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  transition: var(--transition-normal);
+}
+
+.destination-card:hover {
+  background-color: var(--surface);
+
+  border-color: #d7c1a9;
+
+  box-shadow: var(--shadow-md);
+
+  transform: translateY(-4px);
+}
+
+.destination-card.active {
+  background-color: var(--surface-hover);
+
+  border-color: var(--primary);
+
+  box-shadow: 0 5px 18px rgba(199, 71, 18, 0.08);
+}
+
+
+/* =====================================================
+   15. DESTINATION IMAGE
+===================================================== */
+
+.destination-image {
+  width: 32%;
+  height: 110px;
+
+  flex-shrink: 0;
+
+  border-radius: var(--radius-md);
+
+  overflow: hidden;
+
+  background-color: var(--secondary-light);
+}
+
+.destination-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.5s ease;
+}
+
+.destination-card:hover .destination-image img {
+  transform: scale(1.08);
+}
+
+
+/* =====================================================
+   16. DESTINATION CONTENT
+===================================================== */
+
+.destination-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  flex: 1;
+  min-width: 0;
+
+  gap: 7px;
+}
+
+.destination-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.destination-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 26px;
+  height: 26px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background-color: var(--primary);
+  color: var(--text-white);
+
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.destination-title h3 {
+  font-size: clamp(16px, 1.3vw, 21px);
+
+  font-weight: 700;
+  line-height: 1.25;
+
+  color: var(--secondary);
+}
+
+.destination-location {
+  font-size: 13px;
+  line-height: 1.4;
+
+  color: var(--text-secondary);
+}
+
+.destination-category {
+  display: inline-flex;
+
+  padding: 5px 10px;
+
+  border-radius: var(--radius-full);
+
+  background-color: var(--secondary-light);
+  color: var(--secondary);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   17. FAVORITE BUTTON
+===================================================== */
+
+.favorite-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  color: var(--primary);
+
+  font-size: 25px;
+  line-height: 1;
+
+  transition: var(--transition-normal);
+}
+
+.favorite-button:hover {
+  background-color: var(--primary-light);
+
+  transform: scale(1.15);
+}
+
+.favorite-button.active {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+
+/* =====================================================
+   18. SIDEBAR FOOTER
+===================================================== */
+
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  margin-top: auto;
+  padding: 22px 0 8px;
+
+  border-top: 1px solid var(--border);
+
+  text-align: center;
+}
+
+.sidebar-footer p {
+  font-size: 12px;
+  font-weight: 600;
+
+  color: var(--text-secondary);
+}
+
+.sidebar-footer span {
+  font-size: 11px;
+
+  color: var(--text-muted);
+}
+
+
+/* =====================================================
+   19. MAP SECTION
+===================================================== */
+
+.map-section {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+
+  isolation: isolate;
+  container-type: size;
+
+  background-color: var(--map-water);
+
+  background-image: radial-gradient(
+    ellipse at center,
+    #c1e9e7 0%,
+    #a8dde5 55%,
+    #91cdd9 100%
+  );
+
+  animation: mapEnter 0.8s ease;
+}
+
+
+/* =====================================================
+   20. MAP CONTAINER
+===================================================== */
+
+.map-container {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 1;
+
+  overflow: hidden;
+}
+
+.map-background {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  user-select: none;
+
+  pointer-events: none;
+
+  filter: saturate(1.12);
+}
+
+
+/* =====================================================
+   21. FLOATING SEARCH BOX
+===================================================== */
+
+.map-search {
+  position: absolute;
+
+  top: 26px;
+  left: 26px;
+
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: min(340px, calc(100% - 52px));
+
+  padding: 8px 8px 8px 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-md);
+
+  background-color: rgba(255, 250, 241, 0.96);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow: var(--shadow-md);
+}
+
+.map-search input {
+  flex: 1;
+  min-width: 0;
+
+  width: 100%;
+
+  padding: 6px 0;
+
+  font-size: 14px;
+
+  color: var(--text-primary);
+}
+
+.map-search input:focus {
+  outline: none;
+}
+
+.map-search:focus-within {
+  border-color: var(--primary);
+
+  box-shadow: 0 0 0 3px rgba(199, 71, 18, 0.15);
+}
+
+.search-button {
+  padding: 10px 18px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  border-radius: 10px;
+
+  background-color: var(--secondary);
+  color: var(--text-white);
+
+  transition: var(--transition-normal);
+}
+
+.search-button:hover {
+  background-color: var(--secondary-hover);
+}
+
+
+/* =====================================================
+   22. MAP MARKERS
+===================================================== */
+
+.map-markers {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+
+  transform: translate(-50%, -50%);
+
+  pointer-events: none;
+
+  z-index: 5;
+}
+
+.map-marker {
+  position: absolute;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+
+  background-color: var(--primary);
+  color: var(--text-white);
+
+  font-size: 17px;
+  font-weight: 700;
+
+  box-shadow: 0 5px 12px rgba(24, 58, 46, 0.25);
+
+  pointer-events: auto;
+
+  transform: translate(-50%, -100%);
+
+  transition: var(--transition-normal);
+
+  animation: markerEnter 0.7s ease backwards;
+}
+
+.map-marker::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: -8px;
+  left: 50%;
+
+  width: 13px;
+  height: 13px;
+
+  background-color: inherit;
+
+  border-right: 3px solid var(--surface);
+  border-bottom: 3px solid var(--surface);
+
+  transform: translateX(-50%) rotate(45deg);
+
+  z-index: -1;
+}
+
+.map-marker:hover {
+  background-color: var(--secondary);
+
+  transform: translate(-50%, -115%) scale(1.1);
+
+  z-index: 10;
+}
+
+/* Posisi sementara pada peta ilustrasi */
+
+.marker-1 {
+  top: 35%;
+  left: 59%;
+
+  animation-delay: 0.2s;
+}
+
+.marker-2 {
+  top: 25%;
+  left: 70%;
+
+  animation-delay: 0.35s;
+}
+
+.marker-3 {
+  top: 36%;
+  left: 76%;
+
+  animation-delay: 0.5s;
+}
+
+
+/* =====================================================
+   23. MAP POPUP
+===================================================== */
+
+.map-popup {
+  position: absolute;
+
+  top: 53%;
+  left: 54%;
+
+  z-index: 15;
+
+  width: min(340px, calc(100% - 48px));
+
+  padding: 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-lg);
+
+  background-color: var(--background);
+
+  box-shadow: var(--shadow-popup);
+
+  transform: translateX(-50%);
+
+  animation: popupEnter 0.5s ease;
+}
+
+.map-popup::before {
+  content: "";
+
+  position: absolute;
+
+  top: -9px;
+  left: 50%;
+
+  width: 20px;
+  height: 20px;
+
+  background-color: var(--background);
+
+  transform: translateX(-50%) rotate(45deg);
+
+  z-index: -1;
+}
+
+.popup-image {
+  width: 100%;
+  height: clamp(100px, 17cqh, 170px);
+
+  object-fit: cover;
+
+  border-radius: var(--radius-md);
+
+  background-color: var(--secondary-light);
+}
+
+.popup-close {
+  position: absolute;
+
+  top: 22px;
+  right: 22px;
+
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  border-radius: 50%;
+
+  background-color: rgba(255, 255, 255, 0.95);
+
+  color: var(--secondary);
+
+  font-size: 22px;
+
+  box-shadow: var(--shadow-sm);
+
+  transition: var(--transition-normal);
+}
+
+.popup-close:hover {
+  background-color: var(--primary);
+  color: var(--text-white);
+
+  transform: rotate(90deg);
+}
+
+
+/* =====================================================
+   24. POPUP CONTENT
+===================================================== */
+
+.popup-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 15px 4px 4px;
+}
+
+.popup-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.popup-info h3 {
+  margin-bottom: 5px;
+
+  font-size: 21px;
+  font-weight: 700;
+
+  color: var(--secondary);
+}
+
+.popup-info p {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.detail-button {
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 16px;
+
+  border-radius: 11px;
+
+  background-color: var(--primary);
+  color: var(--text-white);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  transition: var(--transition-normal);
+}
+
+.detail-button:hover {
+  background-color: var(--primary-hover);
+
+  transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   25. MAP CONTROLS
+===================================================== */
+
+.map-controls {
+  position: absolute;
+
+  right: 26px;
+  bottom: 40px;
+
+  z-index: 25;
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: var(--background);
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius-md);
+
+  box-shadow: var(--shadow-md);
+
+  overflow: hidden;
+}
+
+.map-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  font-size: 26px;
+  font-weight: 500;
+
+  color: var(--primary);
+
+  transition: var(--transition-fast);
+}
+
+.map-controls button:not(:last-child) {
+  border-bottom: 1px solid var(--border);
+}
+
+.map-controls button:hover {
+  background-color: var(--primary-light);
+  color: var(--primary-hover);
+}
+
+.map-controls button:active {
+  background-color: var(--primary-soft);
+}
+
+
+/* =====================================================
+   26. MAP ATTRIBUTION
+===================================================== */
+
+.map-attribution {
+  position: absolute;
+
+  left: 20px;
+  bottom: 20px;
+
+  z-index: 10;
+
+  padding: 7px 13px;
+
+  background-color: rgba(255, 250, 241, 0.85);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border-radius: var(--radius-sm);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  color: var(--secondary);
+}
+
+
+/* =====================================================
+   27. ANIMATIONS
+===================================================== */
+
+@keyframes navbarEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sidebarEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes mapEnter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes markerEnter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -150%) scale(0.5);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+}
+
+@keyframes popupEnter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes progressEnter {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+
+/* =====================================================
+   28. RESPONSIVE - LAPTOP
+===================================================== */
+
+@media (max-width: 1200px) {
+  .navbar {
+    padding: 0 28px;
+  }
+
+  .navbar-left {
+    gap: 26px;
+  }
+
+  .brand-name {
+    font-size: 29px;
+  }
+
+  .brand-icon {
+    font-size: 36px;
+  }
+
+  .navigation {
+    gap: 25px;
+  }
+
+  .nav-link {
+    font-size: 15px;
+  }
+
+  .sidebar {
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .sidebar-header h1 {
+    font-size: 40px;
+  }
+
+  .sidebar-header p {
+    font-size: 15px;
+  }
+
+  .section-heading h2 {
+    font-size: 22px;
+  }
+
+  .destination-card {
+    gap: 12px;
+
+    min-height: 120px;
+
+    padding: 10px;
+  }
+
+  .destination-image {
+    height: 100px;
+  }
+
+  .destination-title h3 {
+    font-size: 17px;
+  }
+
+  .destination-number {
+    width: 23px;
+    height: 23px;
+
+    font-size: 12px;
+  }
+
+  .favorite-button {
+    width: 28px;
+    height: 28px;
+
+    font-size: 22px;
+  }
+
+  .map-popup {
+    width: 290px;
+  }
+
+  .popup-info h3 {
+    font-size: 18px;
+  }
+
+  .detail-button {
+    padding: 10px 12px;
+
+    font-size: 12px;
+  }
+}
+
+
+/* =====================================================
+   29. RESPONSIVE - TABLET
+===================================================== */
+
+@media (max-width: 992px) {
+  .navbar {
+    padding: 0 22px;
+  }
+
+  .navbar-left {
+    gap: 20px;
+  }
+
+  .brand-name {
+    font-size: 26px;
+  }
+
+  .brand-icon {
+    font-size: 32px;
+  }
+
+  .navigation {
+    gap: 18px;
+  }
+
+  .nav-link {
+    font-size: 14px;
+  }
+
+  .upload-button {
+    padding: 12px 16px;
+
+    font-size: 14px;
+  }
+
+  .sidebar {
+    padding: 20px;
+    gap: 22px;
+  }
+
+  .sidebar-header h1 {
+    font-size: 36px;
+  }
+
+  .upload-area {
+    min-height: 160px;
+
+    padding: 18px 12px;
+  }
+
+  .prediction-image {
+    width: 78px;
+    height: 85px;
+  }
+
+  .prediction-info h3 {
+    font-size: 19px;
+  }
+
+  .destination-card {
+    gap: 9px;
+  }
+
+  .destination-image {
+    width: 29%;
+    height: 92px;
+  }
+
+  .destination-title {
+    gap: 6px;
+  }
+
+  .destination-title h3 {
+    font-size: 16px;
+  }
+
+  .destination-location {
+    font-size: 12px;
+  }
+
+  .category-button {
+    padding: 8px 13px;
+
+    font-size: 12px;
+  }
+
+  .section-heading h2 {
+    font-size: 20px;
+  }
+
+  .map-search {
+    top: 18px;
+    left: 18px;
+
+    width: min(290px, calc(100% - 36px));
+  }
+
+  .map-marker {
+    width: 36px;
+    height: 36px;
+
+    font-size: 14px;
+  }
+
+  .map-popup {
+    width: min(270px, calc(100% - 40px));
+
+    left: 46%;
+  }
+
+  .map-controls {
+    right: 16px;
+    bottom: 28px;
+  }
+
+  .map-controls button {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+
+/* =====================================================
+   30. RESPONSIVE - MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+  .app {
+    height: auto;
+    min-height: 100dvh;
+
+    overflow: visible;
+  }
+
+  .navbar {
+    position: sticky;
+    top: 0;
+
+    flex-wrap: wrap;
+
+    height: auto;
+    min-height: var(--navbar-height);
+
+    gap: 12px;
+
+    padding: 14px 18px;
+
+    background-color: rgba(255, 250, 241, 0.96);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .navbar-left {
+    display: contents;
+  }
+
+  .brand {
+    gap: 6px;
+
+    order: 1;
+  }
+
+  .brand-name {
+    font-size: 25px;
+  }
+
+  .brand-icon {
+    font-size: 30px;
+  }
+
+  .navbar-divider {
+    display: none;
+  }
+
+  .navbar-right {
+    order: 2;
+  }
+
+  .navigation {
+    order: 3;
+
+    width: 100%;
+
+    justify-content: flex-start;
+    gap: 26px;
+
+    padding-top: 4px;
+  }
+
+  .nav-link {
+    padding: 8px 0;
+
+    font-size: 14px;
+  }
+
+  .upload-button {
+    padding: 10px 15px;
+
+    gap: 7px;
+
+    font-size: 13px;
+
+    border-radius: 11px;
+  }
+
+  .upload-button span {
+    font-size: 18px;
+  }
+
+  .dashboard {
+    display: flex;
+    flex-direction: column;
+
+    overflow: visible;
+  }
+
+  /* Peta berada di atas pada perangkat mobile */
+
+  .map-section {
+    order: 1;
+
+    width: 100%;
+
+    height: 460px;
+    min-height: 420px;
+
+    flex-shrink: 0;
+  }
+
+  .sidebar {
+    order: 2;
+
+    width: 100%;
+    height: auto;
+
+    overflow: visible;
+
+    padding: 26px 22px;
+
+    border-right: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .sidebar-header h1 {
+    font-size: 40px;
+  }
+
+  .sidebar-header p {
+    max-width: none;
+  }
+
+  .upload-area {
+    min-height: 175px;
+  }
+
+  .section-heading h2 {
+    font-size: 23px;
+  }
+
+  .prediction-image {
+    width: 100px;
+    height: 100px;
+  }
+
+  .prediction-info h3 {
+    font-size: 22px;
+  }
+
+  .destination-card {
+    min-height: 130px;
+
+    gap: 16px;
+
+    padding: 12px;
+  }
+
+  .destination-image {
+    width: 30%;
+    height: 110px;
+  }
+
+  .destination-title h3 {
+    font-size: 19px;
+  }
+
+  .destination-number {
+    width: 26px;
+    height: 26px;
+  }
+
+  .destination-location {
+    font-size: 13px;
+  }
+
+  .favorite-button {
+    width: 34px;
+    height: 34px;
+
+    font-size: 25px;
+  }
+
+  .map-search {
+    top: 16px;
+    left: 16px;
+
+    width: calc(100% - 32px);
+
+    padding: 7px 7px 7px 16px;
+  }
+
+  .map-marker {
+    width: 33px;
+    height: 33px;
+
+    font-size: 13px;
+  }
+
+  .map-popup {
+    top: 50%;
+    left: 44%;
+
+    width: min(265px, calc(100% - 90px));
+
+    padding: 9px;
+  }
+
+  .popup-image {
+    height: 100px;
+  }
+
+  .popup-content {
+    padding: 10px 3px 3px;
+
+    gap: 8px;
+  }
+
+  .popup-info h3 {
+    font-size: 16px;
+  }
+
+  .popup-info p {
+    font-size: 11px;
+  }
+
+  .popup-close {
+    top: 16px;
+    right: 16px;
+
+    width: 26px;
+    height: 26px;
+
+    font-size: 19px;
+  }
+
+  .detail-button {
+    padding: 9px 10px;
+
+    font-size: 11px;
+  }
+
+  .map-controls {
+    right: 12px;
+    bottom: 16px;
+  }
+
+  .map-controls button {
+    width: 38px;
+    height: 38px;
+
+    font-size: 21px;
+  }
+
+  .map-attribution {
+    left: 12px;
+    bottom: 12px;
+
+    padding: 5px 9px;
+
+    font-size: 10px;
+  }
+}
+
+
+/* =====================================================
+   31. RESPONSIVE - SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 12px 14px;
+  }
+
+  .brand-name {
+    font-size: 22px;
+
+    letter-spacing: -0.8px;
+  }
+
+  .brand-icon {
+    font-size: 26px;
+  }
+
+  .navigation {
+    justify-content: space-between;
+
+    gap: 14px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+  }
+
+  .upload-button {
+    padding: 10px 12px;
+
+    font-size: 12px;
+  }
+
+  .sidebar {
+    padding: 22px 16px;
+
+    gap: 22px;
+  }
+
+  .sidebar-header h1 {
+    font-size: 35px;
+
+    letter-spacing: -1px;
+  }
+
+  .sidebar-header p {
+    font-size: 14px;
+  }
+
+  .section-heading h2 {
+    font-size: 20px;
+  }
+
+  .location-label {
+    font-size: 10px;
+  }
+
+  .upload-area {
+    min-height: 160px;
+  }
+
+  .prediction-card {
+    gap: 12px;
+
+    padding: 12px;
+  }
+
+  .prediction-image {
+    width: 78px;
+    height: 85px;
+  }
+
+  .prediction-info h3 {
+    font-size: 18px;
+  }
+
+  .destination-card {
+    min-height: 110px;
+
+    gap: 10px;
+
+    padding: 9px;
+  }
+
+  .destination-image {
+    width: 28%;
+    height: 95px;
+  }
+
+  .destination-title h3 {
+    font-size: 16px;
+  }
+
+  .destination-number {
+    width: 22px;
+    height: 22px;
+
+    font-size: 11px;
+  }
+
+  .destination-location {
+    font-size: 12px;
+  }
+
+  .destination-category {
+    font-size: 10px;
+  }
+
+  .favorite-button {
+    width: 26px;
+    height: 26px;
+
+    font-size: 22px;
+  }
+
+  .destination-count {
+    font-size: 11px;
+
+    padding: 5px 9px;
+  }
+
+  .map-section {
+    height: 420px;
+  }
+
+  .map-popup {
+    width: min(235px, calc(100% - 85px));
+  }
+
+  .popup-image {
+    height: 90px;
+  }
+
+  .popup-info h3 {
+    font-size: 15px;
+  }
+
+  .detail-button {
+    font-size: 10px;
+
+    padding: 8px;
+  }
+}
+
+
+/* =====================================================
+   32. RESPONSIVE - SHORT SCREEN
+===================================================== */
+
+@media (min-width: 769px) and (max-height: 620px) {
+  .map-popup {
+    top: auto;
+    bottom: 20px;
+  }
+
+  .popup-image {
+    height: 85px;
+  }
+
+  .map-search {
+    top: 14px;
+    left: 14px;
+  }
+
+  .map-controls button {
+    width: 38px;
+    height: 38px;
+  }
+}
