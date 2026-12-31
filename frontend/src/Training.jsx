@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import data from './training.json'
+import data from './Training.json'
 import './Training.css'
 
 const {experiments,tests,labels}=data
