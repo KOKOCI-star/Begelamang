@@ -6,10 +6,13 @@ authors = [
     {name = "KOKOCI-star", email = "naufaldzikrullah90@gmail.com"},
 ]
 dependencies = ["flask>=3.1.3", "flask-cors>=6.1.0", "tensorflow>=2.22.1", "pillow>=13.0.0", "numpy>=2.4.6", "pandas>=3.1.2", "gunicorn>=27.0.1"]
-requires-python = "==3.11.*"
+requires-python = ">=3.11,<3.13"
 readme = "README.md"
 license = "MIT"
 
 
 [tool.pdm]
 distribution = false
+
+[tool.vercel]
+entrypoint = "backend.app:app"
