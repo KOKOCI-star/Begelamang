@@ -14,3 +14,5 @@ license = "MIT"
 [tool.pdm]
 distribution = false
 
+[tool.vercel]
+entrypoint = "backend.app:app"
