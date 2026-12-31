@@ -21,10 +21,11 @@ function readFavorites() {
   return []
 }
 
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
 async function api(path, options) {
-  const response=await fetch('/api/'+path,options)
-  const data=await response.json().catch(()=>null)
-  if (!response.ok || !data) throw Error(data?.error || 'Pastikan Flask aktif pada port 5000.')
+  const response = await fetch(`${API_BASE}/api/${path}`, options)
+  const data = await response.json().catch(() => null)
+  if (!response.ok || !data) throw Error(data?.error || '...') // biarkan pesan error aslimu
   return data
 }
 
