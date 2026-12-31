@@ -1,4 +1,4 @@
-# Begelamang — Identifikasi Jenis Wisata Berdasarkan Foto Unggahan Pengguna
+# Begelamang Identifikasi Jenis Wisata Berdasarkan Foto Unggahan Pengguna
 
 **Repository:** [https://github.com/KOKOCI-star/Begelamang](https://github.com/KOKOCI-star/Begelamang)  
 **Live Demo:** `[Masukkan URL Live Demo di sini setelah deploy]`
